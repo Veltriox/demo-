@@ -146,8 +146,8 @@ export function PlatformsSection() {
       aria-label="Enterprise software platforms"
       className="relative border-t border-white/15 bg-[#08090C] text-white"
     >
-      <div ref={trackRef} className="relative xl:min-h-[250vh]">
-        <div className="relative overflow-hidden xl:sticky xl:top-16 xl:h-[calc(100svh-4rem)]">
+      <div ref={trackRef} className="relative">
+        <div className="relative overflow-hidden">
           {/* Moving Subtle Architectural Photography Backdrop */}
           <motion.div
             aria-hidden="true"
@@ -166,7 +166,7 @@ export function PlatformsSection() {
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 studio-grid opacity-50" />
 
-          <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16 xl:flex xl:h-full xl:flex-col xl:overflow-hidden xl:py-4">
+          <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <SectionHeader
                 tone="dark"
@@ -196,7 +196,7 @@ export function PlatformsSection() {
               </div>
             )}
 
-            <div className="mt-7 border border-white/15 bg-[#0C0E14]/95 backdrop-blur-sm lg:grid lg:grid-cols-12 xl:min-h-0 xl:flex-1">
+            <div className="mt-7 border border-white/15 bg-[#0C0E14]/95 backdrop-blur-sm lg:grid lg:grid-cols-12">
               <div
                 className="divide-y divide-white/10 border-b border-white/15 bg-[#08090C]/80 lg:col-span-4 lg:border-b-0 lg:border-r"
                 role="tablist"
@@ -245,7 +245,7 @@ export function PlatformsSection() {
                 })}
               </div>
 
-              <div className="p-6 sm:p-8 lg:col-span-8 xl:w-[116.3%] xl:origin-top xl:scale-[0.86] xl:p-5">
+              <div className="p-6 sm:p-8 lg:col-span-8 xl:p-6">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}

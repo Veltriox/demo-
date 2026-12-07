@@ -11,8 +11,11 @@ const OPERATING_PRINCIPLES = [
 ];
 
 const PHOTO_STORIES = [
-  { image: '/images/studio-craft.jpg', alt: 'Ferrissoft enterprise software engineering workstation', label: 'Delivery workspace', caption: 'Engineering, product, and operations aligned to one delivery plan.' },
-  { image: '/images/architectural-detail.jpg', alt: 'Architectural detail representing secure technology foundations', label: 'Secure foundations', caption: 'Deliberate infrastructure, clear controls, and dependable continuity.' },
+  { image: '/images/studio-craft.jpg', position: '24% 50%', alt: 'Ferrissoft enterprise software engineering workstation' },
+  { image: '/images/architectural-detail.jpg', position: '50% 50%', alt: 'Architectural detail representing secure technology foundations' },
+  { image: '/images/studio-craft.jpg', position: '72% 50%', alt: 'Ferrissoft delivery workspace' },
+  { image: '/images/architectural-detail.jpg', position: '20% 50%', alt: 'Secure technology architecture detail' },
+  { image: '/images/studio-craft.jpg', position: '50% 20%', alt: 'Technology planning workspace' },
 ] as const;
 
 const deliveryItems = [
@@ -28,7 +31,7 @@ export function CompanyIntroSection() {
 
   useEffect(() => {
     if (reducedMotion || paused) return undefined;
-    const interval = window.setInterval(() => setActivePhoto((current) => (current + 1) % PHOTO_STORIES.length), 4600);
+    const interval = window.setInterval(() => setActivePhoto((current) => (current + 1) % PHOTO_STORIES.length), 2000);
     return () => window.clearInterval(interval);
   }, [paused, reducedMotion]);
 
@@ -49,14 +52,12 @@ export function CompanyIntroSection() {
             const position = (index - activePhoto + PHOTO_STORIES.length) % PHOTO_STORIES.length;
             const isVisible = position < 3;
             return (
-              <motion.figure key={photo.image} animate={{ opacity: isVisible ? 1 - position * 0.18 : 0, x: position * 22, y: position * 18, rotate: position * 1.6, scale: 1 - position * 0.045, zIndex: 30 - position }} transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 overflow-hidden border border-[#1C1917]/15 bg-white p-2 shadow-[10px_12px_0_rgba(161,98,7,0.24)]">
-                <img src={photo.image} alt={photo.alt} className="h-full w-full object-cover" />
-                <div aria-hidden="true" className="absolute inset-2 bg-gradient-to-t from-[#1C1917]/80 via-transparent to-transparent" />
-                <figcaption className="absolute inset-x-7 bottom-7 max-w-md text-white"><p className="text-xs font-semibold tracking-[0.13em] text-[#FDE68A]">{photo.label}</p><p className="mt-2 text-sm leading-6 text-[#F5F5F4] sm:text-base">{photo.caption}</p></figcaption>
+              <motion.figure key={`${photo.image}-${photo.position}`} animate={{ opacity: isVisible ? 1 - position * 0.18 : 0, x: position * 22, y: position * 18, rotate: position * 1.6, scale: 1 - position * 0.045, zIndex: 30 - position }} transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 overflow-hidden border border-[#1C1917]/15 bg-white p-2 shadow-[10px_12px_0_rgba(161,98,7,0.24)]">
+                <img src={photo.image} alt={photo.alt} style={{ objectPosition: photo.position }} className="h-full w-full object-cover" />
               </motion.figure>
             );
           })}
-          <div className="absolute bottom-5 left-5 z-40 flex gap-2"><span className="border border-[#1C1917]/15 bg-white/90 px-3 py-1.5 text-xs font-medium text-[#44403C] backdrop-blur-sm">Photo {activePhoto + 1} of {PHOTO_STORIES.length}</span>{PHOTO_STORIES.map((photo, index) => <button key={photo.label} type="button" onClick={() => setActivePhoto(index)} aria-label={`Show ${photo.label} photograph`} aria-pressed={index === activePhoto} className={`h-2.5 w-7 cursor-pointer transition-colors ${index === activePhoto ? 'bg-[#A16207]' : 'bg-white/75 hover:bg-[#D6D3D1]'}`} />)}</div>
+          <div className="sr-only" aria-live="polite">Showing photograph {activePhoto + 1} of {PHOTO_STORIES.length}</div>
         </div>
       </div>
 

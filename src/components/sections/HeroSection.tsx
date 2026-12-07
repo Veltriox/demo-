@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Phone, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { COMPANY_INFO } from '@/data/company';
@@ -8,9 +8,12 @@ import { useReducedMotionPref } from '@/hooks/useReducedMotionPref';
 
 const CAPABILITIES = ['Software & Web', 'CRM Solutions', 'Cloud & Networks', 'Digital Growth', 'Tools Setup', 'Cyber Security', '24/7 Support', 'USA Solutions'];
 const HERO_SLIDES = [
-  { image: '/images/cinematic-horizon.jpg', label: 'New Jersey-led delivery', title: 'Technology delivery with clear accountability.', detail: 'A named US engagement lead coordinates delivery, decisions, and support from initial scope through ongoing operation.', service: 'Software & Web Development', stat: 'Serving 10+ countries' },
-  { image: '/images/studio-craft.jpg', label: 'Product engineering', title: 'Software built around your operating priorities.', detail: 'Product, CRM, cloud, and security specialists work from one agreed roadmap and reporting structure.', service: 'CRM Solutions', stat: 'One coordinated team' },
-  { image: '/images/architectural-detail.jpg', label: 'Security and continuity', title: 'Infrastructure designed for dependable operations.', detail: 'Security controls, managed infrastructure, and responsive support protect the systems your business depends on.', service: 'Cyber Security', stat: '24/7 SLA coverage' },
+  { image: '/images/cinematic-horizon.jpg', position: '50% 50%', label: 'New Jersey-led delivery', title: 'Technology delivery with clear accountability.', detail: 'A named US engagement lead coordinates delivery, decisions, and support from initial scope through ongoing operation.', service: 'Software & Web Development', stat: 'Serving 10+ countries' },
+  { image: '/images/studio-craft.jpg', position: '32% 50%', label: 'Product engineering', title: 'Software built around your operating priorities.', detail: 'Product, CRM, cloud, and security specialists work from one agreed roadmap and reporting structure.', service: 'CRM Solutions', stat: 'One coordinated team' },
+  { image: '/images/architectural-detail.jpg', position: '50% 50%', label: 'Security and continuity', title: 'Infrastructure designed for dependable operations.', detail: 'Security controls, managed infrastructure, and responsive support protect the systems your business depends on.', service: 'Cyber Security', stat: '24/7 SLA coverage' },
+  { image: '/images/cinematic-horizon.jpg', position: '82% 50%', label: 'Cloud and networks', title: 'Infrastructure planned for the next stage of growth.', detail: 'Cloud, network, and workplace systems are designed for resilience, visibility, and responsible scale.', service: 'IT Consulting & Infrastructure', stat: 'Hybrid cloud expertise' },
+  { image: '/images/studio-craft.jpg', position: '76% 50%', label: 'Business platforms', title: 'Tools that make everyday operations easier to run.', detail: 'Integrated platforms bring teams, information, and repeatable work into a clearer operating rhythm.', service: 'Software Tools Setup', stat: 'Practical adoption support' },
+  { image: '/images/architectural-detail.jpg', position: '20% 50%', label: 'Ongoing support', title: 'A partner that remains involved after launch.', detail: 'Monitoring, support, and improvement planning continue after go-live so critical systems stay dependable.', service: 'Technical Support', stat: 'Support when it matters' },
 ] as const;
 
 const reveal = { hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } };
@@ -20,17 +23,24 @@ export function HeroSection() {
   const { openDrawer } = useInquiryDrawer();
   const reducedMotion = useReducedMotionPref();
   const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
   const slide = HERO_SLIDES[activeSlide];
   const transition = reducedMotion ? { duration: 0 } : { duration: 0.65, ease };
   const changeSlide = (direction: -1 | 1) => setActiveSlide((current) => (current + direction + HERO_SLIDES.length) % HERO_SLIDES.length);
 
+  useEffect(() => {
+    if (reducedMotion || paused) return undefined;
+    const interval = window.setInterval(() => setActiveSlide((current) => (current + 1) % HERO_SLIDES.length), 2000);
+    return () => window.clearInterval(interval);
+  }, [paused, reducedMotion]);
+
   return (
     <section data-nav-theme="light" aria-label="Ferrissoft Technologies introduction" className="theme-hero overflow-hidden bg-[#FAFAF9] text-[#1C1917]">
-      <div aria-roledescription="carousel" aria-label="Ferrissoft capabilities" className="relative min-h-[40rem] overflow-hidden sm:min-h-[44rem] lg:min-h-[calc(100svh-4.75rem)]">
-        <img key={slide.image} src={slide.image} alt={`${slide.label} capability at Ferrissoft`} className="absolute inset-0 h-full w-full object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#FAFAF9]/20" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#FAFAF9]/[0.98] via-[#FAFAF9]/85 to-[#FAFAF9]/10" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#FAFAF9]/75 via-transparent to-[#FAFAF9]/15" />
+      <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)} aria-roledescription="carousel" aria-label="Ferrissoft capabilities" className="relative min-h-[40rem] overflow-hidden sm:min-h-[44rem] lg:min-h-[calc(100svh-4.75rem)]">
+        <img key={`${slide.image}-${slide.position}`} src={slide.image} alt={`${slide.label} capability at Ferrissoft`} style={{ objectPosition: slide.position }} className="absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden="true" className="hero-overlay-base absolute inset-0 bg-[#FAFAF9]/20" />
+        <div aria-hidden="true" className="hero-overlay-side absolute inset-0 bg-gradient-to-r from-[#FAFAF9]/[0.98] via-[#FAFAF9]/85 to-[#FAFAF9]/10" />
+        <div aria-hidden="true" className="hero-overlay-bottom absolute inset-0 bg-gradient-to-t from-[#FAFAF9]/75 via-transparent to-[#FAFAF9]/15" />
 
         <motion.div initial={reducedMotion ? false : 'hidden'} animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }} className="relative mx-auto flex min-h-[40rem] max-w-7xl items-center px-4 py-24 sm:min-h-[44rem] sm:px-6 lg:min-h-[calc(100svh-4.75rem)] lg:py-28">
           <div className="max-w-3xl">

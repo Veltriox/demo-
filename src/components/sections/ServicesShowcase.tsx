@@ -225,8 +225,8 @@ export function ServicesShowcase() {
       aria-label="Eight working service cards"
       className="bg-[#08090C] text-white"
     >
-      <div ref={trackRef} className="relative xl:min-h-[340vh]">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16 xl:sticky xl:top-16 xl:flex xl:h-[calc(100svh-4rem)] xl:flex-col xl:overflow-hidden xl:py-4">
+      <div ref={trackRef} className="relative">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <SectionHeader
               tone="dark"
@@ -260,7 +260,7 @@ export function ServicesShowcase() {
           )}
 
           {/* Split Sharp Architectural Index + Live Working Card */}
-          <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start xl:min-h-0 xl:flex-1">
+          <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             <div
               className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:col-span-5 lg:grid-cols-1 lg:gap-1 xl:content-start"
               role="tablist"
@@ -307,7 +307,7 @@ export function ServicesShowcase() {
               })}
             </div>
 
-            <div className="lg:col-span-7 xl:w-[116.3%] xl:origin-top xl:scale-[0.86]">
+            <div className="lg:col-span-7">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}

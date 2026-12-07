@@ -40,6 +40,18 @@
   color: #f8fafc !important;
 }
 
+:root[data-theme="dark"] .hero-overlay-base {
+  background-color: rgba(6, 8, 13, 0.22) !important;
+}
+
+:root[data-theme="dark"] .hero-overlay-side {
+  background-image: linear-gradient(90deg, rgba(6, 8, 13, 0.97), rgba(6, 8, 13, 0.72), rgba(6, 8, 13, 0.15)) !important;
+}
+
+:root[data-theme="dark"] .hero-overlay-bottom {
+  background-image: linear-gradient(0deg, rgba(6, 8, 13, 0.86), transparent 55%, rgba(6, 8, 13, 0.15)) !important;
+}
+
 :root[data-theme="dark"] .theme-hero h1,
 :root[data-theme="dark"] .theme-hero p,
 :root[data-theme="dark"] .theme-hero a {
