@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Phone, ShieldCheck } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { COMPANY_INFO } from '@/data/company';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { useInquiryDrawer } from '@/context/InquiryContext';
@@ -64,22 +64,18 @@ export function HeroSection() {
           </motion.div>
 
           <motion.section initial={reducedMotion ? false : { opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reducedMotion ? 0 : 0.2, duration: reducedMotion ? 0 : 0.85, ease }} aria-roledescription="carousel" aria-label="Ferrissoft capabilities" className="relative overflow-hidden border border-white/15 bg-[#0D121C] p-2 shadow-[18px_18px_0_rgba(214,178,114,0.75)] lg:col-span-7">
-            <div className="relative min-h-[30rem] overflow-hidden sm:min-h-[34rem]">
-              <AnimatePresence mode="wait">
-                <motion.article key={slide.label} initial={reducedMotion ? false : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={reducedMotion ? undefined : { opacity: 0, x: -24 }} transition={{ duration: reducedMotion ? 0 : 0.38, ease }} className="absolute inset-0">
-                  <motion.img src={slide.image} alt="" initial={reducedMotion ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: reducedMotion ? 0 : 0.9, ease }} className="h-full w-full object-cover" />
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#06080D] via-[#08090C]/35 to-[#08090C]/10" />
-                  <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8">
-                    <p className="text-xs font-semibold tracking-[0.13em] text-[#F7E5BB]">{slide.label}</p>
-                    <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold leading-[0.95] tracking-[-0.045em] text-white sm:text-5xl">{slide.title}</h2>
-                    <p className="mt-4 max-w-lg text-sm leading-6 text-[#DCE5F1] sm:text-base">{slide.detail}</p>
-                    <div className="mt-6 flex flex-wrap gap-3">
-                      <button type="button" onClick={() => openDrawer(slide.service)} className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 bg-white px-5 py-2.5 text-sm font-semibold text-[#08090C] transition-colors hover:bg-[#E2E8F0]">Start a conversation <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
-                      <a href="#services-pillars" className="inline-flex min-h-[44px] items-center gap-2 border border-white/35 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#D6B272] hover:text-[#F7E5BB]">Explore services <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
-                    </div>
-                  </div>
-                </motion.article>
-              </AnimatePresence>
+            <div className="relative h-[32rem] overflow-hidden bg-[#111827] sm:h-[36rem]">
+              <img key={slide.image} src={slide.image} alt={`${slide.label} capability at Ferrissoft`} className="absolute inset-0 h-full w-full object-cover" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#06080D] via-[#08090C]/38 to-[#08090C]/5" />
+              <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8">
+                <p className="text-xs font-semibold tracking-[0.13em] text-[#F7E5BB]">{slide.label}</p>
+                <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold leading-[0.95] tracking-[-0.045em] text-white sm:text-5xl">{slide.title}</h2>
+                <p className="mt-4 max-w-lg text-sm leading-6 text-[#DCE5F1] sm:text-base">{slide.detail}</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <button type="button" onClick={() => openDrawer(slide.service)} className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 bg-white px-5 py-2.5 text-sm font-semibold text-[#08090C] transition-colors hover:bg-[#E2E8F0]">Start a conversation <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+                  <a href="#services-pillars" className="inline-flex min-h-[44px] items-center gap-2 border border-white/35 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#D6B272] hover:text-[#F7E5BB]">Explore services <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
+                </div>
+              </div>
               <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-8 sm:top-8"><span className="border border-white/30 bg-black/25 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">0{activeSlide + 1} / 0{HERO_SLIDES.length}</span><span className="border border-white/20 bg-black/25 px-3 py-1.5 text-xs font-medium text-[#D6DFED] backdrop-blur-sm">{slide.stat}</span></div>
               <div className="absolute right-5 top-5 flex gap-2 sm:right-8 sm:top-8">
                 <button type="button" onClick={() => goToSlide(-1)} aria-label="Previous capability slide" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-white/30 bg-black/25 text-white backdrop-blur-sm transition-colors hover:border-[#D6B272] hover:text-[#F7E5BB]"><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
