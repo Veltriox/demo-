@@ -1,12 +1,6 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SERVICE_PILLARS, type ServicePillar } from '@/data/services';
 import { SectionHeader } from '@/components/layout/SectionHeader';
@@ -73,84 +67,67 @@ function ActiveWorkingCard({
   const flow = WORKING_FLOW_MAP[service.slug] ?? WORKING_FLOW_MAP['software-web-development'];
 
   return (
-    <div className="relative overflow-hidden border border-white/15 bg-[#0C0E14] p-4 sm:p-5">
-      {/* Top Jewel Indicator Strip */}
+    <div className="th-card th-border relative overflow-hidden border p-5 sm:p-6">
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[3px]"
-        style={{ backgroundColor: service.accentHex }}
+        className="th-accent-bg absolute inset-x-0 top-0 h-[3px]"
       />
 
-      {/* Oversized Subtle Architectural Watermark Numeral */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-6 top-2 hidden font-display text-[6.5rem] font-bold leading-none text-white/[0.035] select-none xl:block"
-      >
-        {service.number}
-      </span>
-
-      <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3">
+      <div className="th-border relative flex flex-wrap items-center justify-between gap-3 border-b pb-4">
         <div className="flex items-center gap-3">
-          <span
-            className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 bg-[#08090C]"
-            style={{ color: service.accentHex }}
-          >
+          <span className="th-inset th-border th-accent flex h-11 w-11 shrink-0 items-center justify-center border">
             <ServiceIcon name={service.icon} className="h-5 w-5" />
           </span>
           <div>
-            <p
-              className="font-mono text-xs font-semibold tracking-wider uppercase"
-              style={{ color: service.accentHex }}
-            >
+            <p className="th-accent font-mono text-xs font-semibold tracking-wider uppercase">
               WORKING CARD // {service.number} OF 08 · {service.category}
             </p>
-            <h3 className="mt-0.5 font-display text-2xl font-bold uppercase text-white sm:text-[1.85rem]">
+            <h3 className="th-ink mt-0.5 font-display text-2xl font-bold uppercase sm:text-[1.7rem]">
               {service.title}
             </h3>
           </div>
         </div>
       </div>
 
-      {/* Sharp 1px Divided 3-Stage Operational Pipeline */}
-      <div className="mt-3 grid grid-cols-1 divide-y divide-white/12 border border-white/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="bg-[#08090C] p-3">
-          <p className="font-mono text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+      {/* 3-Stage Working Flow */}
+      <div className="th-border th-divide mt-4 grid grid-cols-1 divide-y border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="th-inset p-3.5">
+          <p className="th-muted font-mono text-[10px] font-bold tracking-wider uppercase">
             01 // TRIGGER INPUT
           </p>
-          <p className="mt-1 text-xs leading-5 text-slate-300">{flow.trigger}</p>
+          <p className="th-ink-2 mt-1.5 text-xs leading-5">{flow.trigger}</p>
         </div>
 
-        <div className="bg-[#111622] p-3">
-          <p className="font-mono text-[10px] font-bold tracking-wider text-blue-400 uppercase">
+        <div className="th-accent-soft p-3.5">
+          <p className="th-accent font-mono text-[10px] font-bold tracking-wider uppercase">
             02 // LIVE EXECUTION
           </p>
-          <p className="mt-1 text-xs leading-5 font-semibold text-white">
+          <p className="th-ink mt-1.5 text-xs leading-5 font-semibold">
             {flow.executionMode}
           </p>
         </div>
 
-        <div className="bg-[#08090C] p-3">
-          <p className="font-mono text-[10px] font-bold tracking-wider text-emerald-400 uppercase">
+        <div className="th-inset p-3.5">
+          <p className="font-mono text-[10px] font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
             03 // PRODUCTION OUTPUT
           </p>
-          <p className="mt-1 text-xs leading-5 text-emerald-100">{flow.outputLabel}</p>
+          <p className="th-ink-2 mt-1.5 text-xs leading-5">{flow.outputLabel}</p>
         </div>
       </div>
 
-      {/* Execution Deliverables Matrix */}
-      <div className="mt-3">
-        <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
+      {/* Compact Core Deliverables */}
+      <div className="mt-4">
+        <p className="th-muted font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
           CORE DELIVERABLES
         </p>
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {service.deliverables.slice(0, 2).map((del) => (
+          {service.deliverables.slice(0, 4).map((del) => (
             <div
               key={del}
-              className="flex items-start gap-2.5 border border-white/[0.08] bg-[#08090C] p-2.5 text-xs leading-snug text-slate-200"
+              className="th-inset th-border th-ink-2 flex items-start gap-2.5 border p-2.5 text-xs leading-snug"
             >
               <CheckCircle2
-                className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                style={{ color: service.accentHex }}
+                className="th-accent mt-0.5 h-3.5 w-3.5 shrink-0"
                 aria-hidden="true"
               />
               <span>{del}</span>
@@ -159,11 +136,11 @@ function ActiveWorkingCard({
         </div>
       </div>
 
-      {/* Stack + Precision Actions */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-3">
-        <div className="hidden flex-wrap gap-1.5 font-mono text-[11px] text-slate-300 xl:flex">
-          {service.techStack.slice(0, 4).map((t) => (
-            <span key={t} className="border border-white/12 bg-[#08090C] px-2.5 py-1">
+      {/* Actions */}
+      <div className="th-border mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+        <div className="hidden flex-wrap gap-1.5 font-mono text-[11px] xl:flex">
+          {service.techStack.slice(0, 3).map((t) => (
+            <span key={t} className="th-inset th-border th-muted border px-2.5 py-1">
               {t}
             </span>
           ))}
@@ -172,7 +149,7 @@ function ActiveWorkingCard({
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to={`/services/${service.slug}`}
-            className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs font-semibold text-slate-200 uppercase hover:text-blue-400"
+            className="th-ink inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs font-semibold uppercase hover:text-[var(--accent-primary)]"
           >
             <span>Full Brief</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -180,7 +157,7 @@ function ActiveWorkingCard({
           <button
             type="button"
             onClick={onBook}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 bg-white px-5 py-2 font-mono text-xs font-bold tracking-wider text-[#08090C] uppercase transition-colors hover:bg-slate-200"
+            className="th-btn-primary inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-sm px-5 py-2 font-mono text-xs font-bold tracking-wider uppercase transition-opacity"
           >
             <span>Start {service.shortTitle}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -192,137 +169,102 @@ function ActiveWorkingCard({
 }
 
 export function ServicesShowcase() {
-  const trackRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const lastBandRef = useRef(0);
   const reducedMotion = useReducedMotionPref();
   const { openDrawer } = useInquiryDrawer();
 
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ['start start', 'end end'],
-  });
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (reducedMotion || window.innerWidth < 1280) return;
-    const band = Math.min(
-      SERVICE_PILLARS.length - 1,
-      Math.max(0, Math.floor(latest * SERVICE_PILLARS.length))
-    );
-    if (band !== lastBandRef.current) {
-      lastBandRef.current = band;
-      setActiveIdx(band);
-    }
-  });
-
-  const barScaleX = useTransform(scrollYProgress, [0, 1], [0.125, 1]);
   const activeService = SERVICE_PILLARS[activeIdx] ?? SERVICE_PILLARS[0];
 
   return (
     <section
       id="services-pillars"
-      data-nav-theme="light"
       aria-label="Eight working service cards"
-      className="theme-light-section bg-[#08090C] text-white"
+      className="th-band th-border border-t py-16 sm:py-20 lg:py-24"
     >
-      <div ref={trackRef} className="relative">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <SectionHeader
-              tone="dark"
-              eyebrow="CHAPTER // 03 · WORKING ENGINE"
-              title="Eight Practices."
-              emphasis="Shifting With Your Scroll."
-              description="Scroll or select any practice row to inspect trigger inputs, live execution sprints, and verified deliverables."
-            />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <SectionHeader
+            eyebrow="CHAPTER // 03 · SPECIALIST PRACTICES"
+            title="Eight Practices."
+            emphasis="Organized to Execute."
+            description="Select any of our eight core disciplines on the left to inspect its complete operational workflow and deliverables on the right."
+          />
 
-            <div className="flex items-center gap-3 self-start lg:self-auto">
-              <span className="font-mono text-xs text-slate-400">
-                CARD {activeService.number} / 08
-              </span>
-              <Link
-                to="/services"
-                className="inline-flex min-h-[40px] items-center gap-2 border border-white/20 bg-[#0C0E14] px-4 py-2 font-mono text-xs font-semibold text-white uppercase hover:border-blue-400"
-              >
-                <span>All 8 Pages</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
+          <div className="flex items-center gap-3 self-start lg:self-auto">
+            <span className="th-muted font-mono text-xs">
+              CARD {activeService.number} / 08
+            </span>
+            <Link
+              to="/services"
+              className="th-btn-secondary inline-flex min-h-[40px] items-center gap-2 rounded-sm px-4 py-2 font-mono text-xs font-semibold uppercase"
+            >
+              <span>All 8 Pages</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Clean 2-Column Interactive Layout Fitting Comfortably Above Section Bottom */}
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div
+            className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
+            role="tablist"
+            aria-label="Eight Ferrissoft service pillars"
+          >
+            {SERVICE_PILLARS.map((svc, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <button
+                  key={svc.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveIdx(idx)}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 border px-4 py-3 text-left transition-all ${
+                    isActive
+                      ? 'bg-[var(--surface-active)] text-[var(--ink-on-active)] border-[var(--accent-bright)] lg:translate-x-1'
+                      : 'th-card th-border th-ink hover:border-[var(--accent-primary)]'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={`font-mono text-xs font-bold tabular-nums ${
+                        isActive ? 'text-blue-300' : 'th-accent'
+                      }`}
+                    >
+                      {svc.number}
+                    </span>
+                    <span className="truncate font-display text-xs font-bold uppercase sm:text-sm">
+                      {svc.title}
+                    </span>
+                  </div>
+
+                  <ArrowRight
+                    className={`h-4 w-4 shrink-0 ${
+                      isActive ? 'text-white' : 'th-muted'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              );
+            })}
           </div>
 
-          {!reducedMotion && (
-            <div className="mt-6 hidden h-[2px] w-full overflow-hidden bg-white/10 lg:block">
+          <div className="lg:col-span-7">
+            <AnimatePresence mode="wait">
               <motion.div
-                style={{ scaleX: barScaleX, transformOrigin: '0% 50%' }}
-                className="h-full w-full bg-blue-500"
-              />
-            </div>
-          )}
-
-          {/* Split Sharp Architectural Index + Live Working Card */}
-          <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-            <div
-              className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:col-span-5 lg:grid-cols-1 lg:gap-1 xl:content-start"
-              role="tablist"
-              aria-label="Working service cards"
-            >
-              {SERVICE_PILLARS.map((svc, idx) => {
-                const isActive = idx === activeIdx;
-                return (
-                  <button
-                    key={svc.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveIdx(idx)}
-                      className={`group relative flex w-full cursor-pointer items-center justify-between gap-3 border px-3.5 py-2.5 text-left transition-all sm:px-4 xl:py-2 ${
-                      isActive
-                        ? 'border-blue-500 bg-[#0E131E] lg:translate-x-1.5'
-                        : 'border-white/10 bg-[#0B0D13] opacity-75 hover:border-white/30 hover:opacity-100'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className="font-mono text-xs font-bold tabular-nums"
-                        style={{ color: isActive ? svc.accentHex : '#64748b' }}
-                      >
-                        {svc.number}
-                      </span>
-                      <div className="min-w-0">
-                        <span className="block truncate font-display text-xs font-bold uppercase text-white sm:text-sm">
-                          {svc.title}
-                        </span>
-                      </div>
-                    </div>
-
-                    <span
-                      className="hidden h-2 w-2 shrink-0 lg:block"
-                      style={{
-                        backgroundColor: isActive ? svc.accentHex : 'rgba(100,116,139,0.35)',
-                      }}
-                      aria-hidden="true"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lg:col-span-7">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeService.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? undefined : { opacity: 0, y: -10 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  <ActiveWorkingCard
-                    service={activeService}
-                    onBook={() => openDrawer(activeService.title)}
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                key={activeService.id}
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
+              >
+                <ActiveWorkingCard
+                  service={activeService}
+                  onBook={() => openDrawer(activeService.title)}
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

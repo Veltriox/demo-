@@ -3,26 +3,41 @@ import { Link } from 'react-router-dom';
 interface FerrissoftLogoProps {
   compact?: boolean;
   asLink?: boolean;
-  variant?: 'dark' | 'light';
+  variant?: 'dark' | 'light' | 'auto';
   className?: string;
 }
 
 export function FerrissoftLogo({
   compact = false,
   asLink = true,
-  variant = 'dark',
+  variant = 'auto',
   className = '',
 }: FerrissoftLogoProps) {
-  const isLightSurface = variant === 'light';
+  const boxClass =
+    variant === 'light'
+      ? 'bg-[#1C1917] text-white'
+      : variant === 'dark'
+        ? 'bg-[#10182C] border border-white/15 text-white'
+        : 'bg-[#1C1917] text-white dark:bg-[#10182C] border border-[var(--border-hairline)]';
+
+  const titleClass =
+    variant === 'light'
+      ? 'text-[#1C1917]'
+      : variant === 'dark'
+        ? 'text-[#FAFAFA]'
+        : 'th-ink';
+
+  const subClass =
+    variant === 'light'
+      ? 'text-[#57534E]'
+      : variant === 'dark'
+        ? 'text-slate-400'
+        : 'th-muted';
 
   const content = (
     <span className={`inline-flex items-center gap-3 group ${className}`}>
       <span
-        className={`relative flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-[1.03] ${
-          isLightSurface
-            ? 'bg-[#0F172A] text-white'
-            : 'bg-[#10182C] border border-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-        }`}
+        className={`relative flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-sm transition-transform duration-200 group-hover:scale-[1.03] ${boxClass}`}
       >
         <svg viewBox="0 0 64 64" className="h-6 w-6" fill="none" aria-hidden="true">
           <path
@@ -35,18 +50,10 @@ export function FerrissoftLogo({
       </span>
       {!compact && (
         <span className="flex flex-col leading-none">
-          <span
-            className={`font-display text-[1.05rem] font-bold tracking-tight ${
-              isLightSurface ? 'text-[#111113]' : 'text-[#FAFAFA]'
-            }`}
-          >
+          <span className={`font-display text-[1.05rem] font-bold tracking-tight ${titleClass}`}>
             Ferrissoft
           </span>
-          <span
-            className={`mt-1 text-[11px] font-medium tracking-wide ${
-              isLightSurface ? 'text-[#52525B]' : 'text-[#A1A1AA]'
-            }`}
-          >
+          <span className={`mt-1 text-[11px] font-medium tracking-wide ${subClass}`}>
             Technologies Inc.
           </span>
         </span>
@@ -59,7 +66,7 @@ export function FerrissoftLogo({
   return (
     <Link
       to="/"
-      className="inline-flex items-center rounded-md"
+      className="inline-flex items-center rounded-sm"
       aria-label="Ferrissoft Technologies Inc. Home"
     >
       {content}

@@ -19,8 +19,8 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 function RouteLoader() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center pt-28">
-      <p className="text-xs font-semibold tracking-[0.2em] text-[#A1A1AA] uppercase">
+    <div className="th-page flex min-h-[70vh] items-center justify-center pt-28">
+      <p className="th-muted text-xs font-semibold tracking-[0.2em] uppercase">
         Loading...
       </p>
     </div>
@@ -48,10 +48,10 @@ function AppShell() {
   }, [location.pathname, location.hash, reducedMotion]);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#FAFAF9] text-[#1C1917]">
+    <div className="th-page relative flex min-h-screen flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[#FAFAFA] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#09090B]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold th-btn-primary"
       >
         Skip to main content
       </a>

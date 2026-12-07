@@ -12,21 +12,10 @@ export function EditorialCard({
   children,
   className = '',
   interactive = true,
-  tone = 'dark',
 }: EditorialCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotionPref();
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
-
-  if (tone === 'ivory') {
-    return (
-      <div
-        className={`border border-[#DCE1E9] bg-white text-[#08090C] ${className}`}
-      >
-        {children}
-      </div>
-    );
-  }
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!interactive || reducedMotion || e.pointerType !== 'mouse' || !cardRef.current) return;
@@ -53,7 +42,7 @@ export function EditorialCard({
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: spot.active ? 1 : 0,
-            background: `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, rgba(59,130,246,0.08), transparent 65%)`,
+            background: `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, var(--accent-soft), transparent 65%)`,
           }}
         />
       )}

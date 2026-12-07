@@ -14,16 +14,11 @@ interface ActionButtonProps {
 }
 
 const VARIANT_CLASSES: Record<NonNullable<ActionButtonProps['variant']>, string> = {
-  primary:
-    'bg-white text-[#08090C] font-semibold hover:bg-[#E2E8F0] active:bg-[#CBD5E1]',
-  secondary:
-    'bg-white/[0.06] text-white font-medium border border-white/25 hover:border-white hover:bg-white/[0.12]',
-  'dark-solid':
-    'bg-[#08090C] text-white font-semibold hover:bg-[#1E293B]',
-  'light-outline':
-    'bg-transparent text-[#08090C] font-semibold border border-[#08090C]/25 hover:border-[#08090C] hover:bg-black/[0.04]',
-  ghost:
-    'bg-transparent text-slate-300 font-medium border border-white/20 hover:border-white hover:text-white',
+  primary: 'th-btn-primary font-semibold',
+  secondary: 'th-btn-secondary font-medium',
+  'dark-solid': 'th-btn-primary font-semibold',
+  'light-outline': 'th-btn-secondary font-semibold',
+  ghost: 'th-btn-secondary font-medium',
 };
 
 export function ActionButton({
