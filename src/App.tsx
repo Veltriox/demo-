@@ -48,7 +48,7 @@ function AppShell() {
   }, [location.pathname, location.hash, reducedMotion]);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#09090B] text-[#FAFAFA]">
+    <div className="relative flex min-h-screen flex-col bg-[#FAFAF9] text-[#1C1917]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[#FAFAFA] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#09090B]"

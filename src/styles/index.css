@@ -16,24 +16,24 @@
 }
 
 :root {
-  color-scheme: light dark;
-  --bg-dark: #08090c;
-  --bg-light: #ffffff;
-  --bg-muted: #f4f5f7;
-  --bg-navy: #0a1426;
+  color-scheme: light;
+  --bg-dark: #1c1917;
+  --bg-light: #fafaf9;
+  --bg-muted: #f5f3ef;
+  --bg-navy: #f5f3ef;
 }
 
 html {
-  background-color: #08090c;
-  color: #f8fafc;
+  background-color: #fafaf9;
+  color: #1c1917;
   font-family: var(--font-sans);
   overflow-x: clip;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #08090c;
-  color: #f8fafc;
+  background-color: #fafaf9;
+  color: #1c1917;
   min-height: 100vh;
   overflow-x: clip;
 }
@@ -119,13 +119,13 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #08090c;
+  background: #fafaf9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #272e3f;
+  background: #a8a29e;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b4661;
+  background: #78716c;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -67,14 +67,14 @@ export function Navbar() {
     };
   }, []);
 
-  const isLight = false;
+  const isLight = true;
 
   const headerThemeClass = scrolled
-    ? 'border-white/[0.14] bg-[#08090C]/92 backdrop-blur-md text-white'
-    : 'border-white/[0.08] bg-[#08090C]/80 backdrop-blur-md text-white';
+    ? 'border-[#1C1917]/15 bg-[#FAFAF9]/95 backdrop-blur-md text-[#1C1917]'
+    : 'border-[#1C1917]/10 bg-[#FAFAF9]/90 backdrop-blur-md text-[#1C1917]';
 
-  const linkIdleClass = 'text-slate-300 hover:text-white';
-  const linkActiveClass = 'text-white';
+  const linkIdleClass = 'text-[#57534E] hover:text-[#1C1917]';
+  const linkActiveClass = 'text-[#1C1917]';
 
   return (
     <header
