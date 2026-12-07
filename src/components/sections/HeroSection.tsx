@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Phone, ShieldCheck } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { COMPANY_INFO } from '@/data/company';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { useInquiryDrawer } from '@/context/InquiryContext';
@@ -30,17 +30,19 @@ export function HeroSection() {
 
   useEffect(() => {
     if (reducedMotion || paused) return undefined;
-    const interval = window.setInterval(() => setActiveSlide((current) => (current + 1) % HERO_SLIDES.length), 1000);
+    const interval = window.setInterval(() => setActiveSlide((current) => (current + 1) % HERO_SLIDES.length), 2000);
     return () => window.clearInterval(interval);
   }, [paused, reducedMotion]);
 
   return (
     <section data-nav-theme="light" aria-label="Ferrissoft Technologies introduction" className="theme-hero overflow-hidden bg-[#FAFAF9] text-[#1C1917]">
       <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)} aria-roledescription="carousel" aria-label="Ferrissoft capabilities" className="relative min-h-[40rem] overflow-hidden sm:min-h-[44rem] lg:min-h-[calc(100svh-4.75rem)]">
-        <img key={`${slide.image}-${slide.position}`} src={slide.image} alt={`${slide.label} capability at Ferrissoft`} style={{ objectPosition: slide.position }} className="absolute inset-0 h-full w-full object-cover" />
-        <div aria-hidden="true" className="hero-overlay-base absolute inset-0 bg-[#FAFAF9]/20" />
-        <div aria-hidden="true" className="hero-overlay-side absolute inset-0 bg-gradient-to-r from-[#FAFAF9]/[0.98] via-[#FAFAF9]/85 to-[#FAFAF9]/10" />
-        <div aria-hidden="true" className="hero-overlay-bottom absolute inset-0 bg-gradient-to-t from-[#FAFAF9]/75 via-transparent to-[#FAFAF9]/15" />
+        <AnimatePresence initial={false}>
+          <motion.img key={`${slide.image}-${slide.position}`} src={slide.image} alt={`${slide.label} capability at Ferrissoft`} style={{ objectPosition: slide.position }} initial={reducedMotion ? false : { opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={reducedMotion ? undefined : { opacity: 0, scale: 1.015 }} transition={{ duration: reducedMotion ? 0 : 0.6, ease }} className="absolute inset-0 h-full w-full object-cover" />
+        </AnimatePresence>
+        <div aria-hidden="true" className="hero-overlay-base absolute inset-0 bg-transparent" />
+        <div aria-hidden="true" className="hero-overlay-side absolute inset-0 bg-gradient-to-r from-[#FAFAF9]/95 via-[#FAFAF9]/65 to-transparent" />
+        <div aria-hidden="true" className="hero-overlay-bottom absolute inset-0 bg-gradient-to-t from-[#FAFAF9]/35 via-transparent to-transparent" />
 
         <motion.div initial={reducedMotion ? false : 'hidden'} animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }} className="relative mx-auto flex min-h-[40rem] max-w-7xl items-center px-4 py-24 sm:min-h-[44rem] sm:px-6 lg:min-h-[calc(100svh-4.75rem)] lg:py-28">
           <div className="max-w-3xl">

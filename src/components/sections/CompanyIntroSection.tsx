@@ -31,7 +31,7 @@ export function CompanyIntroSection() {
 
   useEffect(() => {
     if (reducedMotion || paused) return undefined;
-    const interval = window.setInterval(() => setActivePhoto((current) => (current + 1) % PHOTO_STORIES.length), 1000);
+    const interval = window.setInterval(() => setActivePhoto((current) => (current + 1) % PHOTO_STORIES.length), 2000);
     return () => window.clearInterval(interval);
   }, [paused, reducedMotion]);
 

@@ -55,9 +55,9 @@ export function TrustBand() {
   return (
     <section
       ref={bandRef}
-      data-nav-theme="dark"
+      data-nav-theme="light"
       aria-label="Operational telemetry and stack"
-      className="relative overflow-x-clip border-y border-white/15 bg-[#08090C] py-20 text-white sm:py-24"
+      className="theme-light-section relative overflow-x-clip border-y border-white/15 bg-[#08090C] py-20 text-white sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

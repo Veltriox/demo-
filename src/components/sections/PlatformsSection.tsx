@@ -142,9 +142,9 @@ export function PlatformsSection() {
 
   return (
     <section
-      data-nav-theme="dark"
+      data-nav-theme="light"
       aria-label="Enterprise software platforms"
-      className="relative border-t border-white/15 bg-[#08090C] text-white"
+      className="theme-light-section relative border-t border-white/15 bg-[#08090C] text-white"
     >
       <div ref={trackRef} className="relative">
         <div className="relative overflow-hidden">
@@ -162,7 +162,7 @@ export function PlatformsSection() {
           </motion.div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#08090C] via-[#08090C]/85 to-[#08090C]"
+            className="platform-veil pointer-events-none absolute inset-0 bg-gradient-to-b from-[#08090C] via-[#08090C]/85 to-[#08090C]"
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 studio-grid opacity-50" />
 

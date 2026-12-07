@@ -221,9 +221,9 @@ export function ServicesShowcase() {
   return (
     <section
       id="services-pillars"
-      data-nav-theme="dark"
+      data-nav-theme="light"
       aria-label="Eight working service cards"
-      className="bg-[#08090C] text-white"
+      className="theme-light-section bg-[#08090C] text-white"
     >
       <div ref={trackRef} className="relative">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16">
