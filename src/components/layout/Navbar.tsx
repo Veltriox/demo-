@@ -8,6 +8,8 @@ import {
   MapPin,
   Menu,
   Phone,
+  Moon,
+  Sun,
   X,
 } from 'lucide-react';
 import { COMPANY_INFO, MAIN_NAVIGATION } from '@/data/company';
@@ -67,14 +69,23 @@ export function Navbar() {
     };
   }, []);
 
-  const isLight = true;
+  const [isLight, setIsLight] = useState(() => localStorage.getItem('ferrissoft-theme') !== 'dark');
 
-  const headerThemeClass = scrolled
-    ? 'border-[#1C1917]/15 bg-[#FAFAF9]/95 backdrop-blur-md text-[#1C1917]'
-    : 'border-[#1C1917]/10 bg-[#FAFAF9]/90 backdrop-blur-md text-[#1C1917]';
+  useEffect(() => {
+    document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+    localStorage.setItem('ferrissoft-theme', isLight ? 'light' : 'dark');
+  }, [isLight]);
 
-  const linkIdleClass = 'text-[#57534E] hover:text-[#1C1917]';
-  const linkActiveClass = 'text-[#1C1917]';
+  const headerThemeClass = isLight
+    ? scrolled
+      ? 'border-[#1C1917]/15 bg-[#FAFAF9]/95 backdrop-blur-md text-[#1C1917]'
+      : 'border-[#1C1917]/10 bg-[#FAFAF9]/90 backdrop-blur-md text-[#1C1917]'
+    : scrolled
+      ? 'border-white/[0.14] bg-[#08090C]/92 backdrop-blur-md text-white'
+      : 'border-white/[0.08] bg-[#08090C]/80 backdrop-blur-md text-white';
+
+  const linkIdleClass = isLight ? 'text-[#57534E] hover:text-[#1C1917]' : 'text-slate-300 hover:text-white';
+  const linkActiveClass = isLight ? 'text-[#1C1917]' : 'text-white';
 
   return (
     <header
@@ -254,6 +265,17 @@ export function Navbar() {
           >
             {COMPANY_INFO.phoneDisplay}
           </a>
+          <button
+            type="button"
+            onClick={() => setIsLight((current) => !current)}
+            aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
+            aria-pressed={!isLight}
+            className="inline-flex h-9 w-[54px] cursor-pointer items-center rounded-full border border-[#1C1917]/20 bg-[#E7E5E4] p-1 transition-colors hover:border-[#A16207]"
+          >
+            <span className={`flex h-7 w-7 items-center justify-center rounded-full bg-[#1C1917] text-white transition-transform ${isLight ? 'translate-x-0' : 'translate-x-[18px]'}`}>
+              {isLight ? <Sun className="h-3.5 w-3.5" aria-hidden="true" /> : <Moon className="h-3.5 w-3.5" aria-hidden="true" />}
+            </span>
+          </button>
           <ActionButton
             onClick={() => openDrawer()}
             variant={isLight ? 'dark-solid' : 'primary'}

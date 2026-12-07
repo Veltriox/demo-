@@ -226,7 +226,7 @@ export function ServicesShowcase() {
       className="bg-[#08090C] text-white"
     >
       <div ref={trackRef} className="relative xl:min-h-[340vh]">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16 xl:sticky xl:top-16 xl:flex xl:h-[calc(100svh-4rem)] xl:flex-col xl:overflow-hidden xl:py-8">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16 xl:sticky xl:top-16 xl:flex xl:h-[calc(100svh-4rem)] xl:flex-col xl:overflow-hidden xl:py-4">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <SectionHeader
               tone="dark"
@@ -307,7 +307,7 @@ export function ServicesShowcase() {
               })}
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 xl:w-[116.3%] xl:origin-top xl:scale-[0.86]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}

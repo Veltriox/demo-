@@ -12,7 +12,6 @@ const OPERATING_PRINCIPLES = [
 
 const PHOTO_STORIES = [
   { image: '/images/studio-craft.jpg', alt: 'Ferrissoft enterprise software engineering workstation', label: 'Delivery workspace', caption: 'Engineering, product, and operations aligned to one delivery plan.' },
-  { image: '/images/cinematic-horizon.jpg', alt: 'City network horizon representing Ferrissoft global delivery', label: 'Connected operations', caption: 'US-led governance with delivery capacity across ten-plus countries.' },
   { image: '/images/architectural-detail.jpg', alt: 'Architectural detail representing secure technology foundations', label: 'Secure foundations', caption: 'Deliberate infrastructure, clear controls, and dependable continuity.' },
 ] as const;
 
@@ -34,7 +33,7 @@ export function CompanyIntroSection() {
   }, [paused, reducedMotion]);
 
   return (
-    <section id="company-intro" data-nav-theme="light" aria-label="Ferrissoft operating model" className="relative overflow-hidden border-t border-[#1C1917]/15 bg-[#F5F3EF] text-[#1C1917]">
+    <section id="company-intro" data-nav-theme="light" aria-label="Ferrissoft operating model" className="theme-company relative overflow-hidden border-t border-[#1C1917]/15 bg-[#F5F3EF] text-[#1C1917]">
       <div aria-hidden="true" className="absolute inset-0 studio-grid-light opacity-70" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-12 lg:gap-10 lg:py-36">
         <motion.div initial={reducedMotion ? false : { opacity: 0, y: 28 }} whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-5">

@@ -23,6 +23,42 @@
   --bg-navy: #f5f3ef;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-light: #08090c;
+  --bg-muted: #101114;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="dark"] body {
+  background-color: #08090c;
+  color: #f8fafc;
+}
+
+:root[data-theme="dark"] .theme-hero {
+  background-color: #08090c !important;
+  color: #f8fafc !important;
+}
+
+:root[data-theme="dark"] .theme-hero h1,
+:root[data-theme="dark"] .theme-hero p,
+:root[data-theme="dark"] .theme-hero a {
+  color: #f8fafc !important;
+}
+
+:root[data-theme="dark"] .theme-company {
+  background-color: #0c0e14 !important;
+  color: #f8fafc !important;
+}
+
+:root[data-theme="dark"] .theme-company h2,
+:root[data-theme="dark"] .theme-company h3,
+:root[data-theme="dark"] .theme-company p,
+:root[data-theme="dark"] .theme-company li,
+:root[data-theme="dark"] .theme-company a {
+  color: #e7e5e4 !important;
+}
+
 html {
   background-color: #fafaf9;
   color: #1c1917;

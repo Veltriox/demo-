@@ -166,7 +166,7 @@ export function PlatformsSection() {
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 studio-grid opacity-50" />
 
-          <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16 xl:flex xl:h-full xl:flex-col xl:overflow-hidden xl:py-8">
+          <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-16 xl:flex xl:h-full xl:flex-col xl:overflow-hidden xl:py-4">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <SectionHeader
                 tone="dark"
@@ -245,7 +245,7 @@ export function PlatformsSection() {
                 })}
               </div>
 
-              <div className="p-6 sm:p-8 lg:col-span-8 xl:p-6">
+              <div className="p-6 sm:p-8 lg:col-span-8 xl:w-[116.3%] xl:origin-top xl:scale-[0.86] xl:p-5">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}

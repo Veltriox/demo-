@@ -25,7 +25,7 @@ export function HeroSection() {
   const changeSlide = (direction: -1 | 1) => setActiveSlide((current) => (current + direction + HERO_SLIDES.length) % HERO_SLIDES.length);
 
   return (
-    <section data-nav-theme="light" aria-label="Ferrissoft Technologies introduction" className="overflow-hidden bg-[#FAFAF9] text-[#1C1917]">
+    <section data-nav-theme="light" aria-label="Ferrissoft Technologies introduction" className="theme-hero overflow-hidden bg-[#FAFAF9] text-[#1C1917]">
       <div aria-roledescription="carousel" aria-label="Ferrissoft capabilities" className="relative min-h-[40rem] overflow-hidden sm:min-h-[44rem] lg:min-h-[calc(100svh-4.75rem)]">
         <img key={slide.image} src={slide.image} alt={`${slide.label} capability at Ferrissoft`} className="absolute inset-0 h-full w-full object-cover" />
         <div aria-hidden="true" className="absolute inset-0 bg-[#FAFAF9]/20" />
