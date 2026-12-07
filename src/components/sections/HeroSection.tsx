@@ -51,9 +51,9 @@ export function HeroSection() {
       <div aria-hidden="true" className="absolute inset-0 studio-grid opacity-30" />
       <motion.div aria-hidden="true" animate={reducedMotion ? undefined : { x: [0, 24, 0], y: [0, 16, 0] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }} className="absolute right-[-14rem] top-[-14rem] h-[38rem] w-[38rem] rounded-full bg-[#315FAE]/25 blur-[120px]" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid min-h-[calc(100svh-7rem)] items-center gap-10 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
-          <motion.div initial={reducedMotion ? false : 'hidden'} animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }} className="lg:col-span-5">
+      <div className="relative">
+        <div className="grid min-h-[calc(100svh-7rem)] lg:grid-cols-12">
+          <motion.div initial={reducedMotion ? false : 'hidden'} animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }} className="flex flex-col justify-center px-4 py-16 sm:px-6 lg:col-span-5 lg:px-10 xl:pl-[max(3rem,calc((100vw-80rem)/2))]">
             <motion.p variants={reveal} transition={transition} className="mb-8 flex items-center gap-3 text-sm font-medium text-[#C7D0DD]"><span className="h-px w-10 bg-[#D6B272]" aria-hidden="true" />Ferrissoft Technologies Inc. <span className="text-[#708099]">/</span> New Jersey HQ</motion.p>
             <motion.h1 variants={reveal} transition={transition} className="max-w-3xl font-display text-[clamp(3.3rem,6.5vw,6.25rem)] font-semibold leading-[0.88] tracking-[-0.065em] text-[#F7F9FC]">Engineering that holds when it matters.</motion.h1>
             <motion.p variants={reveal} transition={transition} className="mt-8 max-w-xl text-base leading-7 text-[#C7D0DD] sm:text-lg sm:leading-8">We design, build, secure, and operate the systems ambitious teams rely on—from New Jersey, across ten-plus countries.</motion.p>
@@ -63,11 +63,10 @@ export function HeroSection() {
             </motion.div>
           </motion.div>
 
-          <motion.section initial={reducedMotion ? false : { opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reducedMotion ? 0 : 0.2, duration: reducedMotion ? 0 : 0.85, ease }} aria-roledescription="carousel" aria-label="Ferrissoft capabilities" className="relative overflow-hidden border border-white/15 bg-[#0D121C] p-2 shadow-[18px_18px_0_rgba(214,178,114,0.75)] lg:col-span-7">
-            <div className="relative h-[32rem] overflow-hidden bg-[#111827] sm:h-[36rem]">
+          <motion.section initial={reducedMotion ? false : { opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: reducedMotion ? 0 : 0.2, duration: reducedMotion ? 0 : 0.85, ease }} aria-roledescription="carousel" aria-label="Ferrissoft capabilities" className="relative min-h-[38rem] overflow-hidden bg-[#111827] lg:col-span-7 lg:min-h-[calc(100svh-4rem)]">
               <img key={slide.image} src={slide.image} alt={`${slide.label} capability at Ferrissoft`} className="absolute inset-0 h-full w-full object-cover" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#06080D] via-[#08090C]/38 to-[#08090C]/5" />
-              <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8">
+              <div className="absolute inset-x-5 bottom-24 sm:inset-x-8 sm:bottom-28">
                 <p className="text-xs font-semibold tracking-[0.13em] text-[#F7E5BB]">{slide.label}</p>
                 <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold leading-[0.95] tracking-[-0.045em] text-white sm:text-5xl">{slide.title}</h2>
                 <p className="mt-4 max-w-lg text-sm leading-6 text-[#DCE5F1] sm:text-base">{slide.detail}</p>
@@ -81,16 +80,15 @@ export function HeroSection() {
                 <button type="button" onClick={() => goToSlide(-1)} aria-label="Previous capability slide" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-white/30 bg-black/25 text-white backdrop-blur-sm transition-colors hover:border-[#D6B272] hover:text-[#F7E5BB]"><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
                 <button type="button" onClick={() => goToSlide(1)} aria-label="Next capability slide" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-white/30 bg-black/25 text-white backdrop-blur-sm transition-colors hover:border-[#D6B272] hover:text-[#F7E5BB]"><ChevronRight className="h-5 w-5" aria-hidden="true" /></button>
               </div>
-            </div>
-            <div className="grid grid-cols-3 border-t border-white/15">
+            <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 border-t border-white/20 bg-[#08090C]/85 backdrop-blur-sm">
               {HERO_SLIDES.map((item, index) => <button key={item.label} type="button" onClick={() => setActiveSlide(index)} aria-current={index === activeSlide ? 'true' : undefined} className={`min-h-[54px] cursor-pointer border-r border-white/15 px-3 text-left text-xs font-medium transition-colors last:border-r-0 ${index === activeSlide ? 'bg-white text-[#08090C]' : 'text-[#B7C2D3] hover:bg-white/[0.06] hover:text-white'}`}><span className="block text-[10px] opacity-70">0{index + 1}</span><span className="mt-1 block truncate">{item.label}</span></button>)}
             </div>
           </motion.section>
         </div>
 
-        <div className="border-t border-white/15 py-5"><div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"><p className="inline-flex items-center gap-2 text-sm font-medium text-[#C7D0DD]"><ShieldCheck className="h-4 w-4 text-[#D6B272]" aria-hidden="true" /> One delivery partner across eight specialist practices.</p><a href="#company-intro" className="inline-flex w-fit items-center gap-2 text-sm font-medium text-[#F7E5BB] hover:text-white">How we work <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6"><div className="border-t border-white/15 py-5"><div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"><p className="inline-flex items-center gap-2 text-sm font-medium text-[#C7D0DD]"><ShieldCheck className="h-4 w-4 text-[#D6B272]" aria-hidden="true" /> One delivery partner across eight specialist practices.</p><a href="#company-intro" className="inline-flex w-fit items-center gap-2 text-sm font-medium text-[#F7E5BB] hover:text-white">How we work <ArrowDown className="h-4 w-4" aria-hidden="true" /></a></div>
           <motion.ol initial={reducedMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.18 }} variants={{ visible: { transition: { staggerChildren: 0.045 } } }} className="mt-6 grid grid-cols-2 border-l border-t border-white/15 sm:grid-cols-4 lg:grid-cols-8">{CAPABILITIES.map((capability, index) => <motion.li key={capability} variants={reveal} transition={transition} className="group min-h-24 border-b border-r border-white/15 px-3 py-3 transition-colors hover:bg-white/[0.05] sm:px-4"><span className="text-xs tabular-nums text-[#D6B272]">{String(index + 1).padStart(2, '0')}</span><span className="mt-4 block text-sm font-medium leading-5 text-[#E7EBF0] transition-transform duration-200 group-hover:translate-x-1">{capability}</span></motion.li>)}</motion.ol>
-        </div>
+        </div></div>
       </div>
     </section>
   );
