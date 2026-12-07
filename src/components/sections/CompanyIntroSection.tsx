@@ -73,12 +73,13 @@ export function CompanyIntroSection() {
           </Link>
         </motion.div>
 
+        <div className="relative self-center lg:col-span-7">
         <motion.figure
           initial={reducedMotion ? false : { opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
           whileInView={reducedMotion ? undefined : { opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: reducedMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative self-center overflow-hidden bg-[#101828] p-2 shadow-[16px_16px_0_#D6B272] lg:col-span-7"
+          className="relative overflow-hidden bg-[#101828] p-2 shadow-[16px_16px_0_#D6B272]"
         >
           <motion.img
             src="/images/studio-craft.jpg"
@@ -94,6 +95,21 @@ export function CompanyIntroSection() {
             <span className="text-[#F7E5BB]">NJ-led engineering</span>
           </figcaption>
         </motion.figure>
+        <motion.figure
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ delay: reducedMotion ? 0 : 0.45, duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mt-5 ml-auto w-[72%] overflow-hidden border border-white/15 bg-[#101828] p-2 sm:w-[48%] lg:absolute lg:-bottom-14 lg:-right-8 lg:mt-0 lg:w-[45%]"
+        >
+          <img
+            src="/images/architectural-detail.jpg"
+            alt="Architectural detail representing the discipline of Ferrissoft engineering"
+            className="aspect-[4/3] w-full object-cover"
+          />
+          <figcaption className="px-2 py-2 text-xs font-medium text-[#D6DFED]">Secure foundations. Measurable delivery.</figcaption>
+        </motion.figure>
+        </div>
       </div>
 
       <motion.div
