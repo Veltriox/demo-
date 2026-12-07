@@ -8,12 +8,12 @@ import { useReducedMotionPref } from '@/hooks/useReducedMotionPref';
 
 const CAPABILITIES = ['Software & Web', 'CRM Solutions', 'Cloud & Networks', 'Digital Growth', 'Tools Setup', 'Cyber Security', '24/7 Support', 'USA Solutions'];
 const HERO_SLIDES = [
-  { image: '/images/cinematic-horizon.jpg', position: '50% 50%', label: 'New Jersey-led delivery', title: 'Technology delivery with clear accountability.', detail: 'A named US engagement lead coordinates delivery, decisions, and support from initial scope through ongoing operation.', service: 'Software & Web Development', stat: 'Serving 10+ countries' },
-  { image: '/images/studio-craft.jpg', position: '32% 50%', label: 'Product engineering', title: 'Software built around your operating priorities.', detail: 'Product, CRM, cloud, and security specialists work from one agreed roadmap and reporting structure.', service: 'CRM Solutions', stat: 'One coordinated team' },
-  { image: '/images/architectural-detail.jpg', position: '50% 50%', label: 'Security and continuity', title: 'Infrastructure designed for dependable operations.', detail: 'Security controls, managed infrastructure, and responsive support protect the systems your business depends on.', service: 'Cyber Security', stat: '24/7 SLA coverage' },
-  { image: '/images/cinematic-horizon.jpg', position: '82% 50%', label: 'Cloud and networks', title: 'Infrastructure planned for the next stage of growth.', detail: 'Cloud, network, and workplace systems are designed for resilience, visibility, and responsible scale.', service: 'IT Consulting & Infrastructure', stat: 'Hybrid cloud expertise' },
-  { image: '/images/studio-craft.jpg', position: '76% 50%', label: 'Business platforms', title: 'Tools that make everyday operations easier to run.', detail: 'Integrated platforms bring teams, information, and repeatable work into a clearer operating rhythm.', service: 'Software Tools Setup', stat: 'Practical adoption support' },
-  { image: '/images/architectural-detail.jpg', position: '20% 50%', label: 'Ongoing support', title: 'A partner that remains involved after launch.', detail: 'Monitoring, support, and improvement planning continue after go-live so critical systems stay dependable.', service: 'Technical Support', stat: 'Support when it matters' },
+  { image: '/images/hero-office.jpg', position: '50% 50%', label: 'New Jersey-led delivery', title: 'Technology delivery with clear accountability.', detail: 'A named US engagement lead coordinates delivery, decisions, and support from initial scope through ongoing operation.', service: 'Software & Web Development', stat: 'Serving 10+ countries' },
+  { image: '/images/hero-collaboration.jpg', position: '50% 50%', label: 'Product engineering', title: 'Software built around your operating priorities.', detail: 'Product, CRM, cloud, and security specialists work from one agreed roadmap and reporting structure.', service: 'CRM Solutions', stat: 'One coordinated team' },
+  { image: '/images/hero-code.jpg', position: '50% 50%', label: 'Security and continuity', title: 'Infrastructure designed for dependable operations.', detail: 'Security controls, managed infrastructure, and responsive support protect the systems your business depends on.', service: 'Cyber Security', stat: '24/7 SLA coverage' },
+  { image: '/images/hero-team.jpg', position: '50% 50%', label: 'Cloud and networks', title: 'Infrastructure planned for the next stage of growth.', detail: 'Cloud, network, and workplace systems are designed for resilience, visibility, and responsible scale.', service: 'IT Consulting & Infrastructure', stat: 'Hybrid cloud expertise' },
+  { image: '/images/hero-architecture.jpg', position: '50% 50%', label: 'Business platforms', title: 'Tools that make everyday operations easier to run.', detail: 'Integrated platforms bring teams, information, and repeatable work into a clearer operating rhythm.', service: 'Software Tools Setup', stat: 'Practical adoption support' },
+  { image: '/images/hero-technology.jpg', position: '50% 50%', label: 'Ongoing support', title: 'A partner that remains involved after launch.', detail: 'Monitoring, support, and improvement planning continue after go-live so critical systems stay dependable.', service: 'Technical Support', stat: 'Support when it matters' },
 ] as const;
 
 const reveal = { hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } };
@@ -30,7 +30,7 @@ export function HeroSection() {
 
   useEffect(() => {
     if (reducedMotion || paused) return undefined;
-    const interval = window.setInterval(() => setActiveSlide((current) => (current + 1) % HERO_SLIDES.length), 2000);
+    const interval = window.setInterval(() => setActiveSlide((current) => (current + 1) % HERO_SLIDES.length), 1000);
     return () => window.clearInterval(interval);
   }, [paused, reducedMotion]);
 

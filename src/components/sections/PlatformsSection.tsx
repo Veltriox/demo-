@@ -245,7 +245,7 @@ export function PlatformsSection() {
                 })}
               </div>
 
-              <div className="p-6 sm:p-8 lg:col-span-8 xl:p-6">
+              <div className="p-4 sm:p-5 lg:col-span-8">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}
@@ -253,9 +253,9 @@ export function PlatformsSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
                     transition={{ duration: 0.22 }}
-                    className="space-y-6 xl:space-y-4"
+                    className="space-y-3"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/12 pb-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/12 pb-3">
                       <div>
                         <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-blue-400 uppercase">
                           <SuiteIcon id={active.id} />
@@ -276,13 +276,13 @@ export function PlatformsSection() {
                       </button>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                    <p className="text-sm leading-6 text-slate-300 sm:text-base">
                       {active.summary}
                     </p>
 
                     <div className="grid grid-cols-1 divide-y divide-white/12 border border-white/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                       {workflow.flowSteps.map((step, i) => (
-                        <div key={step} className="bg-[#08090C] px-4 py-3 xl:px-3 xl:py-2.5">
+                        <div key={step} className="bg-[#08090C] px-3 py-2.5">
                           <p className="font-mono text-[10px] font-bold text-blue-400 uppercase">
                             STAGE 0{i + 1}
                           </p>
@@ -291,8 +291,8 @@ export function PlatformsSection() {
                       ))}
                     </div>
 
-                    <div className="border border-white/12 bg-[#08090C]/90 p-5 xl:p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3.5">
+                    <div className="border border-white/12 bg-[#08090C]/90 p-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-2.5">
                         <span className="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
                           OPERATIONAL TRANSFORMATION
                         </span>
@@ -322,8 +322,8 @@ export function PlatformsSection() {
                         </div>
                       </div>
 
-                      <ul className="mt-3.5 space-y-2.5">
-                        {(compareMode === 'after' ? workflow.after : workflow.before).map((line) => (
+                      <ul className="mt-2.5 space-y-2">
+                        {(compareMode === 'after' ? workflow.after : workflow.before).slice(0, 2).map((line) => (
                           <li key={line} className="flex items-start gap-2.5 text-sm text-slate-200">
                             <CheckCircle2
                               className={`mt-0.5 h-4 w-4 shrink-0 ${
@@ -337,7 +337,7 @@ export function PlatformsSection() {
                       </ul>
                     </div>
 
-                    <div className="flex flex-col justify-between gap-3 border-t border-white/12 pt-4 text-xs text-slate-400 sm:flex-row sm:items-center">
+                    <div className="flex flex-col justify-between gap-3 border-t border-white/12 pt-3 text-xs text-slate-400 sm:flex-row sm:items-center">
                       <span className="inline-flex items-center gap-2 font-medium text-white">
                         <Building2 className="h-4 w-4 text-blue-400" aria-hidden="true" />
                         <span>Industries: {active.industries.join(' · ')}</span>

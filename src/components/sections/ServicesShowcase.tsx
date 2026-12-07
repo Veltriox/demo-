@@ -73,7 +73,7 @@ function ActiveWorkingCard({
   const flow = WORKING_FLOW_MAP[service.slug] ?? WORKING_FLOW_MAP['software-web-development'];
 
   return (
-    <div className="relative overflow-hidden border border-white/15 bg-[#0C0E14] p-6 sm:p-8 xl:p-5">
+    <div className="relative overflow-hidden border border-white/15 bg-[#0C0E14] p-4 sm:p-5">
       {/* Top Jewel Indicator Strip */}
       <span
         aria-hidden="true"
@@ -84,13 +84,13 @@ function ActiveWorkingCard({
       {/* Oversized Subtle Architectural Watermark Numeral */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-6 top-2 font-display text-[6.5rem] font-bold leading-none text-white/[0.035] select-none sm:text-[8rem]"
+        className="pointer-events-none absolute right-6 top-2 hidden font-display text-[6.5rem] font-bold leading-none text-white/[0.035] select-none xl:block"
       >
         {service.number}
       </span>
 
-      <div className="relative flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5">
-        <div className="flex items-center gap-3.5">
+      <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3">
+        <div className="flex items-center gap-3">
           <span
             className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 bg-[#08090C]"
             style={{ color: service.accentHex }}
@@ -112,41 +112,41 @@ function ActiveWorkingCard({
       </div>
 
       {/* Sharp 1px Divided 3-Stage Operational Pipeline */}
-      <div className="mt-6 grid grid-cols-1 divide-y divide-white/12 border border-white/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0 xl:mt-4">
-        <div className="bg-[#08090C] p-4">
+      <div className="mt-3 grid grid-cols-1 divide-y divide-white/12 border border-white/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="bg-[#08090C] p-3">
           <p className="font-mono text-[10px] font-bold tracking-wider text-slate-400 uppercase">
             01 // TRIGGER INPUT
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-slate-300">{flow.trigger}</p>
+          <p className="mt-1 text-xs leading-5 text-slate-300">{flow.trigger}</p>
         </div>
 
-        <div className="bg-[#111622] p-4">
+        <div className="bg-[#111622] p-3">
           <p className="font-mono text-[10px] font-bold tracking-wider text-blue-400 uppercase">
             02 // LIVE EXECUTION
           </p>
-          <p className="mt-2 text-xs leading-relaxed font-semibold text-white">
+          <p className="mt-1 text-xs leading-5 font-semibold text-white">
             {flow.executionMode}
           </p>
         </div>
 
-        <div className="bg-[#08090C] p-4">
+        <div className="bg-[#08090C] p-3">
           <p className="font-mono text-[10px] font-bold tracking-wider text-emerald-400 uppercase">
             03 // PRODUCTION OUTPUT
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-emerald-100">{flow.outputLabel}</p>
+          <p className="mt-1 text-xs leading-5 text-emerald-100">{flow.outputLabel}</p>
         </div>
       </div>
 
       {/* Execution Deliverables Matrix */}
-      <div className="mt-6 xl:mt-4">
+      <div className="mt-3">
         <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
           CORE DELIVERABLES
         </p>
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {service.deliverables.slice(0, 4).map((del) => (
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {service.deliverables.slice(0, 2).map((del) => (
             <div
               key={del}
-              className="flex items-start gap-2.5 border border-white/[0.08] bg-[#08090C] p-3 text-xs leading-snug text-slate-200"
+              className="flex items-start gap-2.5 border border-white/[0.08] bg-[#08090C] p-2.5 text-xs leading-snug text-slate-200"
             >
               <CheckCircle2
                 className="mt-0.5 h-3.5 w-3.5 shrink-0"
@@ -160,8 +160,8 @@ function ActiveWorkingCard({
       </div>
 
       {/* Stack + Precision Actions */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5 xl:mt-4 xl:pt-4">
-        <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-3">
+        <div className="hidden flex-wrap gap-1.5 font-mono text-[11px] text-slate-300 xl:flex">
           {service.techStack.slice(0, 4).map((t) => (
             <span key={t} className="border border-white/12 bg-[#08090C] px-2.5 py-1">
               {t}

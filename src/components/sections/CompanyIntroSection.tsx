@@ -11,11 +11,11 @@ const OPERATING_PRINCIPLES = [
 ];
 
 const PHOTO_STORIES = [
-  { image: '/images/studio-craft.jpg', position: '24% 50%', alt: 'Ferrissoft enterprise software engineering workstation' },
+  { image: '/images/studio-craft.jpg', position: '50% 50%', alt: 'Ferrissoft enterprise software engineering workstation' },
   { image: '/images/architectural-detail.jpg', position: '50% 50%', alt: 'Architectural detail representing secure technology foundations' },
-  { image: '/images/studio-craft.jpg', position: '72% 50%', alt: 'Ferrissoft delivery workspace' },
-  { image: '/images/architectural-detail.jpg', position: '20% 50%', alt: 'Secure technology architecture detail' },
-  { image: '/images/studio-craft.jpg', position: '50% 20%', alt: 'Technology planning workspace' },
+  { image: '/images/cinematic-horizon.jpg', position: '50% 50%', alt: 'City network horizon representing managed operations' },
+  { image: '/images/company-operations.jpg', position: '50% 50%', alt: 'Technology operations meeting' },
+  { image: '/images/company-planning.jpg', position: '50% 50%', alt: 'Technology planning session' },
 ] as const;
 
 const deliveryItems = [
@@ -31,7 +31,7 @@ export function CompanyIntroSection() {
 
   useEffect(() => {
     if (reducedMotion || paused) return undefined;
-    const interval = window.setInterval(() => setActivePhoto((current) => (current + 1) % PHOTO_STORIES.length), 2000);
+    const interval = window.setInterval(() => setActivePhoto((current) => (current + 1) % PHOTO_STORIES.length), 1000);
     return () => window.clearInterval(interval);
   }, [paused, reducedMotion]);
 
