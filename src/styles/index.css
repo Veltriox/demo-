@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-obsidian: #08090c;
+  --color-carbon: #0f1117;
+  --color-ivory: #ffffff;
+  --color-ivory-soft: #f4f5f7;
+  --color-platinum: #f8fafc;
+  --color-cobalt: #2563eb;
+  --color-signal: #dc2626;
+  --color-navy: #0a1426;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg-dark: #08090c;
+  --bg-light: #ffffff;
+  --bg-muted: #f4f5f7;
+  --bg-navy: #0a1426;
+}
+
+html {
+  background-color: #08090c;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #08090c;
+  color: #f8fafc;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.038em;
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Sharp Architectural Surfaces (Zero bubbly SaaS rounding) */
+.surface-carbon {
+  background-color: #0e1118;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.surface-carbon-hover {
+  background-color: #0e1118;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.surface-carbon-hover:hover {
+  border-color: rgba(59, 130, 246, 0.55);
+  background-color: #131823;
+}
+
+.surface-navy {
+  background-color: #0e1b33;
+  border: 1px solid rgba(147, 197, 253, 0.18);
+}
+
+.studio-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 15, 23, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 15, 23, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.text-platinum {
+  color: #ffffff;
+}
+
+@keyframes services-stream-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.services-stream-track {
+  animation: services-stream-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.services-stream-container:hover .services-stream-track,
+.services-stream-container:focus-within .services-stream-track,
+.services-stream-paused .services-stream-track {
+  animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08090c;
+}
+::-webkit-scrollbar-thumb {
+  background: #272e3f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4661;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .services-stream-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
